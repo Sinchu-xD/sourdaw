@@ -214,7 +214,12 @@ export const buildParameterRangeMapping = ({
         const clampVal = Math.max(logFloor, Math.min(param.maxValue, logVal));
         return Math.log(clampVal / logFloor) / Math.log(param.maxValue / logFloor);
     };
-    const toLog = (linearVal: number): number => logFloor * (param.maxValue / logFloor) ** linearVal;
+    const toLog = (linearVal: number): number => {
+        if (linearVal <= 0) {
+            return param.minValue;
+        }
+        return logFloor * (param.maxValue / logFloor) ** linearVal;
+    };
 
     let mappedValue = value;
     if (isLog) {
